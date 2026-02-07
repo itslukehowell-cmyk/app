@@ -322,7 +322,7 @@ async def register(user_data: UserCreate):
     await db.users.insert_one(user)
     token = create_token(user_id)
     
-    return {"token": token, "user": {k: v for k, v in user.items() if k != "password"}}
+    return {"token": token, "user": {k: v for k, v in user.items() if k not in ["password", "_id"]}}
 
 @api_router.post("/auth/login", response_model=dict)
 async def login(credentials: UserLogin):
